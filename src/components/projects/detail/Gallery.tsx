@@ -26,7 +26,7 @@ export default function Gallery({ photos, name }: { photos: string[]; name: stri
               }}
               aria-expanded={showAll}
               aria-controls="gallery-thumbnails"
-              className={styles.action}
+              className={`${styles.action} chat-clearance`}
             >
               {showAll ? "View Less" : "View All"}
             </button>

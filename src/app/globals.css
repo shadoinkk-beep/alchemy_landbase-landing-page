@@ -14,8 +14,36 @@
   font-family: 'Bricolage Grotesque', Arial, sans-serif;
 }
 
+:root {
+  --chat-right: calc(clamp(1rem, 2vw, 1.75rem) + env(safe-area-inset-right, 0px));
+  --chat-size: 3rem;
+  --page-padding: 1rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --chat-size: 3.5rem;
+    --page-padding: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root { --page-padding: 2rem; }
+}
+
+/* Keep right-aligned controls clear of the fixed button, using existing gutters first. */
+.chat-clearance {
+  margin-right: max(0px, var(--chat-right) + var(--chat-size) + 0.75rem - var(--page-padding) - max(0px, (100vw - 80rem) / 2));
+}
+
+main :is(a, button, summary, input) {
+  scroll-margin-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
 .whatsapp-contact {
-  right: calc(clamp(1rem, 2vw, 1.75rem) + env(safe-area-inset-right, 0px));
+  width: var(--chat-size);
+  height: var(--chat-size);
+  right: var(--chat-right);
   bottom: calc(clamp(1rem, 2vw, 1.75rem) + env(safe-area-inset-bottom, 0px));
 }
 

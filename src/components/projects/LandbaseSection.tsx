@@ -73,7 +73,7 @@ const LandbaseIntro: React.FC = () => {
         {/* Buttons */}
         <motion.div variants={fadeUp} className="flex flex-wrap gap-3 justify-between items-center mt-10">
           <Link href={"#contact"} className="button-grn">Contact Us</Link>
-          <Link href="/#Why-Us" className="button-grn">Why Alchemy Landbase</Link>
+          <Link href="/#Why-Us" className="button-grn chat-clearance">Why Alchemy Landbase</Link>
         </motion.div>
 
         {/* Divider */}
@@ -96,17 +96,16 @@ const LandbaseIntro: React.FC = () => {
         {/* Project Card 1 */}
         <motion.div
           variants={fadeUp}
-          whileHover={{ scale: 1.05 }}
-          className="overflow-hidden text-black grid gap-4"
+          className="group overflow-hidden text-black grid gap-4"
         >
           <Image
             src="/Ananta-farms.png"
             alt="Ananta Farms"
             width={800}
             height={500}
-            className="object-cover w-full h-72 rounded-lg"
+            className="object-cover w-full h-72 rounded-lg transition-transform motion-safe:group-hover:scale-[1.03]"
           />
-          <div className="flex justify-between items-center">
+          <div className="chat-clearance md:mr-0! flex justify-between gap-2 items-center">
             <span>Ananta Farms</span>
             <Link href="/projects/ananta" aria-label="Explore Ananta Farms" className="button_explore !rounded-none">
               Explore
@@ -117,17 +116,16 @@ const LandbaseIntro: React.FC = () => {
         {/* Project Card 2 */}
         <motion.div
           variants={fadeUp}
-          whileHover={{ scale: 1.05 }}
-          className="overflow-hidden text-black grid gap-4"
+          className="group overflow-hidden text-black grid gap-4"
         >
           <Image
             src="/WhisperingWoods.png"
             alt="Whispering Woods"
             width={800}
             height={500}
-            className="object-cover w-full h-72 rounded-lg"
+            className="object-cover w-full h-72 rounded-lg transition-transform motion-safe:group-hover:scale-[1.03]"
           />
-          <div className="flex justify-between items-center">
+          <div className="chat-clearance flex justify-between gap-2 items-center">
             <span>Whispering Woods</span>
             <Link href="/projects/whisperingwoods" aria-label="Explore Whispering Woods" className="button_explore !rounded-none">
               Explore

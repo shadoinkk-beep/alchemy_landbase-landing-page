@@ -183,7 +183,7 @@ const FarmhouseProjects: React.FC = () => {
               viewport={{ once: false }}
             >
               <p className="text-gray-700 max-w-md">{project.description}</p>
-              <div className="flex shrink-0 gap-4">
+              <div className="chat-clearance max-sm:mr-0! flex shrink-0 gap-4">
                 <motion.button
                   aria-label="Previous project"
                   whileHover={{ scale: 1.1 }}
