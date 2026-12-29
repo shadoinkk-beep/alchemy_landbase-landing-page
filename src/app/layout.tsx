@@ -5,7 +5,7 @@ import Footer from "@/components/common/Footer";
 import Script from "next/script";
 import { Suspense } from "react";
 import GoogleAnalytics from "./providers";
-import { FaWhatsapp } from "react-icons/fa";
+import WhatsAppButton from "@/components/common/WhatsAppButton";
 import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
@@ -87,16 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         <main>{children}</main>
         <Footer />
-        <a
-          href="https://wa.me/919193306155"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Contact Alchemy Landbase on WhatsApp (opens in a new tab)"
-          title="Chat on WhatsApp"
-          className="whatsapp-contact fixed z-[18] flex items-center justify-center rounded-full bg-[#128C4B] text-white shadow-lg ring-2 ring-white transition-colors hover:bg-[#075E54] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark"
-        >
-          <FaWhatsapp aria-hidden="true" className="size-7 sm:size-8" />
-        </a>
+        <WhatsAppButton />
         <Toaster
           position="top-right"
           toastOptions={{
