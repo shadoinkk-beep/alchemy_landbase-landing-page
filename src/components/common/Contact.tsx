@@ -6,6 +6,9 @@ import emailjs from "@emailjs/browser";
 import toast from "react-hot-toast";
 
 const recipient = "Ops@alchemylandbase.com";
+const serviceId = process.env.NEXT_PUBLIC_ALCHEMY_EMAILJS_SERVICE_ID?.trim();
+const templateId = process.env.NEXT_PUBLIC_ALCHEMY_EMAILJS_TEMPLATE_ID?.trim();
+const publicKey = process.env.NEXT_PUBLIC_ALCHEMY_EMAILJS_PUBLIC_KEY?.trim();
 
 export default function Contact({ project }: { project?: string }) {
   const [formData, setFormData] = useState({
@@ -63,18 +66,21 @@ export default function Contact({ project }: { project?: string }) {
     const toastId = toast.loading("Sending your message...");
 
     try {
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error("Alchemy email configuration is incomplete.");
+      }
+
+      // The saved Alchemy template fixes the recipient and uses email as Reply-To.
       await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        serviceId,
+        templateId,
         {
-          to_email: recipient,
           name,
           email,
           phone,
-          project: project || "",
           purpose: project ? `${project} — ${purpose}` : purpose,
         },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+        { publicKey }
       );
 
       toast.success("We’ll connect with you soon 🤝", { id: toastId });
