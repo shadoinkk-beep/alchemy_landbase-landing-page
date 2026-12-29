@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import toast from "react-hot-toast";
 
-export default function Contact() {
+const recipient = "Ops@alchemylandbase.com";
+
+export default function Contact({ project }: { project?: string }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -13,6 +16,21 @@ export default function Contact() {
   });
 
   const [loading, setLoading] = useState(false);
+
+  const submitting = useRef(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!project) return;
+    function onRequest(event: MouseEvent) {
+      if (!(event.target instanceof Element)) return;
+      const purpose = event.target.closest<HTMLElement>("[data-enquiry-purpose]")?.dataset.enquiryPurpose;
+      if (purpose) setFormData((current) => ({ ...current, purpose }));
+    }
+
+    document.addEventListener("click", onRequest);
+    return () => document.removeEventListener("click", onRequest);
+  }, [project]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement>
@@ -23,6 +41,23 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting.current) return;
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const phone = formData.phone.trim();
+    const purpose = formData.purpose.trim();
+    if (!name || !purpose) {
+      toast.error("Please enter your name and the purpose of your enquiry.");
+      return;
+    }
+    const digits = phone.replace(/\D/g, "");
+    if (!/^\+?[\d ().-]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
+      toast.error("Please enter a valid phone number.");
+      return;
+    }
+
+    submitting.current = true;
+    setFailed(false);
     setLoading(true);
 
     const toastId = toast.loading("Sending your message...");
@@ -32,32 +67,35 @@ export default function Contact() {
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
         {
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          purpose: formData.purpose,
+          to_email: recipient,
+          name,
+          email,
+          phone,
+          project: project || "",
+          purpose: project ? `${project} — ${purpose}` : purpose,
         },
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
       );
 
       toast.success("We’ll connect with you soon 🤝", { id: toastId });
       setFormData({ name: "", email: "", phone: "", purpose: "" });
-    } catch (error) {
-      console.error(error);
-      toast.error("Something went wrong. Please try again later.", { id: toastId });
+    } catch {
+      setFailed(true);
+      toast.error("Unable to send. Please retry or email us directly.", { id: toastId });
     } finally {
+      submitting.current = false;
       setLoading(false);
     }
   };
 
   return (
-    <section id="contact" className="container_section">
+    <section id="contact" className="container_section scroll-mt-16">
       <div className="container_content">
-        <div className="grid md:grid-cols-2 w-full justify-center rounded-2xl overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-2 w-full justify-center rounded-2xl overflow-hidden">
           {/* Left Section */}
           <div
             style={{ background: `url("/contact_bg.jpg")`, backgroundSize: "cover" }}
-            className="flex items-start justify-start bg-black text-white p-10"
+            className="flex items-start justify-start bg-black text-white p-6 sm:p-10"
           >
             <h2 className="text-3xl font-semibold leading-snug max-w-xs">
               Turn open land into a timeless retreat for your family.
@@ -65,10 +103,10 @@ export default function Contact() {
           </div>
 
           {/* Right Section */}
-          <div className="p-10">
+          <div className="min-w-0 p-6 sm:p-10">
             {/* Logo */}
             <div className="flex justify-center md:justify-start mb-4">
-              <img src="/Alchemy_logo.png" alt="logo" className="w-14 h-14" />
+              <Image src="/Alchemy_logo.png" alt="Alchemy Landbase" width={56} height={56} unoptimized />
             </div>
 
             <h3 className="text-xl font-bold text-gray-800">Contact Us</h3>
@@ -80,38 +118,50 @@ export default function Contact() {
               <input
                 type="text"
                 name="name"
+                autoComplete="name"
+                aria-label="Name"
+                maxLength={100}
                 placeholder="Name"
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-yellow-600"
+                className="min-w-0 w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-yellow-600"
               />
               <input
                 type="email"
                 name="email"
+                autoComplete="email"
+                aria-label="Email"
+                maxLength={254}
                 placeholder="Email"
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-yellow-600"
+                className="min-w-0 w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-yellow-600"
               />
               <input
                 type="tel"
                 name="phone"
+                autoComplete="tel"
+                aria-label="Phone number"
+                maxLength={30}
                 placeholder="Phone No."
                 value={formData.phone}
                 onChange={handleChange}
                 required
-                className="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-yellow-600"
+                className="min-w-0 w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-yellow-600"
               />
               <input
                 type="text"
                 name="purpose"
+                autoComplete="off"
+                aria-label="Purpose"
+                maxLength={500}
                 placeholder="Purpose"
                 value={formData.purpose}
                 onChange={handleChange}
                 required
-                className="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-yellow-600"
+                className="min-w-0 w-full border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-yellow-600"
               />
 
               <button
@@ -123,6 +173,14 @@ export default function Contact() {
               >
                 {loading ? "Sending..." : "Submit Now"}
               </button>
+              {failed && (
+                <p role="alert" className="text-sm text-gray-800">
+                  Your enquiry hasn’t been sent. Please retry or email{" "}
+                  <a href={`mailto:${recipient}`} className="underline [overflow-wrap:anywhere]">
+                    {recipient}
+                  </a>.
+                </p>
+              )}
             </form>
           </div>
         </div>

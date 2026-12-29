@@ -1,5 +1,6 @@
 // Footer.tsx
 import React from 'react';
+import Image from 'next/image';
 import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi'; 
 
 // --- Placeholder/Mock Logo Component ---
@@ -33,10 +34,10 @@ const companyLinks: LinkGroup = {
 const serviceLinks: LinkGroup = {
   title: 'Our Services',
   links: [
-    { label: 'Due Diligence', href: '#' },
-    { label: 'Sales Strategy', href: '#' },
-    { label: 'Land Acquisition', href: '#' },
-    { label: 'Project Conceptualization', href: '#' },
+    { label: 'Due Diligence', href: '/#due-diligence' },
+    { label: 'Sales Strategy', href: '/#sales-strategy' },
+    { label: 'Land Acquisition', href: '/#land-acquisition' },
+    { label: 'Project Conceptualization', href: '/#project-conceptualization' },
   ],
 };
 
@@ -77,11 +78,13 @@ const Footer: React.FC = () => {
           {/* Column 1: Branding (Left side) */}
           <div className="col-span-2 md:col-span-1 lg:col-span-1">
             <div className="flex flex-col items-start space-y-3">
-                          <img
-              src="/Alchemy_logo.png"
-              alt="logo"
-              className="w-14 h-14"
-            />
+              <Image
+                src="/Alchemy_logo.png"
+                alt=""
+                width={56}
+                height={56}
+                unoptimized
+              />
               <div className="space-y-1">
                 <p className="text-xl font-semibold text-gray-900">
                   Alchemy Landbase
@@ -120,7 +123,7 @@ const Footer: React.FC = () => {
       <FiMail className="text-[#b89547] flex-shrink-0" />
       <a
         href="mailto:info@alchemylandbase.com"
-        className="hover:text-[#b89547]"
+        className="[overflow-wrap:anywhere] hover:text-[#b89547]"
       >
         info@alchemylandbase.com
       </a>
@@ -142,17 +145,17 @@ const Footer: React.FC = () => {
       <FiMapPin className="text-[#b89547] flex-shrink-0 mt-1" />
 
       <p className="leading-relaxed">
-        <span className="whitespace-nowrap">
+        <span className="xl:whitespace-nowrap">
           403, Baani Address One,
         </span>
         <br />
 
-        <span className="whitespace-nowrap">
+        <span className="xl:whitespace-nowrap">
           Sector 56, Golf Course Road,
         </span>
         <br />
 
-        <span className="whitespace-nowrap">
+        <span className="xl:whitespace-nowrap">
           Gurugram, Haryana - 122011
         </span>
       </p>
@@ -169,19 +172,9 @@ const Footer: React.FC = () => {
           <p className="text-gray-600 mb-2 sm:mb-0">
             © 2023 Alchemy Landbase
           </p>
-          <div className="flex space-x-6">
-            <a
-              href="#"
-              className="text-gray-600 hover:text-[#b89547] transition duration-150"
-            >
-              Terms of Services
-            </a>
-            <a
-              href="#"
-              className="text-gray-600 hover:text-[#b89547] transition duration-150"
-            >
-              Privacy Policy
-            </a>
+          <div className="flex space-x-6 text-gray-600">
+            <span>Terms of Services</span>
+            <span>Privacy Policy</span>
           </div>
         </div>
       </div>

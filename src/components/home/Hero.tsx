@@ -22,7 +22,7 @@ const Hero: React.FC = () => {
 
   return (
     <section className="container_section">
-      <main className="container_content">
+      <div className="container_content">
         <div className="flex flex-col md:flex-row  justify-between items-end ">
           {/* Left Side Heading */}
           <motion.div
@@ -32,19 +32,12 @@ const Hero: React.FC = () => {
             animate="visible" // 👈 immediate animation on load
           >
             <h1 className="text-6xl font-normal leading-tight impact-font">
-              <Textfit mode="single" className="w-[70%] sm:w-[55%]"   max={200}>
-
-              <span className="text-black block">WHERE LAND</span>
+              <Textfit ref={null} mode="single" className="w-[70%] sm:w-[55%]" max={200}>
+                <span className="text-black block">WHERE LAND</span>
               </Textfit>
-              {/* <div className="sm:whitespace-nowrap">
-
-              <span className="text-black ">MEETS </span>
-              <span className="text-yellow-600">ALCHEMY</span>
-              </div> */}
-              <Textfit className="w-[100%] sm:w-[80%]" mode="single"    max={200}>
-
-              <span className="text-black ">MEETS </span>
-              <span className="text-yellow-600">ALCHEMY</span>
+              <Textfit ref={null} className="w-full sm:w-[80%]" mode="single" max={200}>
+                <span className="text-black">MEETS </span>
+                <span className="text-yellow-600">ALCHEMY</span>
               </Textfit>
             </h1>
           </motion.div>
@@ -61,16 +54,16 @@ const Hero: React.FC = () => {
               delivers farmhouses built with transparency, trust, and unmatched craftsmanship.
             </p>
 
-            <div className="flex gap-4 ">
+            <div className="flex flex-wrap gap-4">
               <Link href={"#stats"}>
-              <motion.button className="button_black_bg" whileHover={{ scale: 1.05 }}>
+              <motion.span className="button_black_bg inline-block max-xl:!px-5" whileHover={{ scale: 1.05 }}>
                 Our Legacy
-              </motion.button>
+              </motion.span>
               </Link>
               <Link href={"#our-vision"} >
-              <motion.button className="button_white_bg" whileHover={{ scale: 1.05 }}>
+              <motion.span className="button_white_bg inline-block max-xl:!px-5" whileHover={{ scale: 1.05 }}>
                 Our Vision
-              </motion.button>
+              </motion.span>
               </Link>
             </div>
           </motion.div>
@@ -85,7 +78,7 @@ const Hero: React.FC = () => {
           initial="hidden"
           animate="visible" // 👈 ensures immediate animation too
         />
-      </main>
+      </div>
     </section>
   );
 };

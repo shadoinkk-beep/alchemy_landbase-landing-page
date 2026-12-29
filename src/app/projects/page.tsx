@@ -2,7 +2,6 @@ import CircularTextDesc2 from "@/components/common/CircularTextDesc2";
 import Contact from "@/components/common/Contact";
 import ExperienceSection from "@/components/projects/CTA";
 import LandbaseIntro from "@/components/projects/LandbaseSection";
-import LandbaseSection from "@/components/projects/LandbaseSection";
 
 export const metadata = {
   title: "Our Real Estate Projects",
@@ -14,10 +13,10 @@ export const metadata = {
     url: "https://alchemylandbase.com/projects",
     images: [
       {
-        url: "https://alchemylandbase.com/og/projects.jpg",
+        url: "https://www.alchemylandbase.com/projects/ananta/main.webp",
         width: 1200,
         height: 630,
-        alt: "DreamHomes Projects",
+        alt: "Alchemy Landbase Projects",
       },
     ],
     type: "website",

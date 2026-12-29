@@ -3,15 +3,24 @@
 @import "tw-animate-css";
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
 
+.tribe-project {
+  font-family: 'Bricolage Grotesque', Arial, sans-serif;
+}
 
+.whatsapp-contact {
+  right: calc(clamp(1rem, 2vw, 1.75rem) + env(safe-area-inset-right, 0px));
+  bottom: calc(clamp(1rem, 2vw, 1.75rem) + env(safe-area-inset-bottom, 0px));
+}
 
-
-html{
-  scroll-behavior: smooth;
-
-
-
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 .impact-font {
@@ -23,6 +32,10 @@ html{
 @theme{
   --color-dark : #4B3D1A;
   --color-light : #FBF0D9;
+  --color-brown-deep: #2B2412;
+  --color-brown: #6F5725;
+  --color-brown-soft: #A47C3A;
+  --color-cream-deep: #EAD8B7;
 
 }
 
@@ -83,11 +96,4 @@ body {
 
 .button_explore {
   @apply self-start border border-black cursor-pointer hover:border-dark hover:text-dark hover:bg-light text-sm font-medium px-4 py-1 rounded-md transition;
-}
-
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
 }

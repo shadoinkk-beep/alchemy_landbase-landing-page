@@ -28,7 +28,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description, kno
   <motion.div
     onMouseEnter={onHover}
     onMouseLeave={() => {}}
-    className={`flex flex-col p-8 md:p-10 pb-6 rounded-lg h-full cursor-pointer transition duration-300 ease-in-out ${
+    className={`flex flex-col p-8 md:p-10 lg:p-5 xl:p-10 pb-6 rounded-lg h-full cursor-pointer transition duration-300 ease-in-out ${
       isActive ? "bg-[#b89547] text-white" : "bg-white text-[#4a4a4a] border border-gray-100 shadow-md"
     }`}
     variants={cardVariants}
@@ -39,7 +39,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description, kno
   >
     <motion.div className="mb-6 flex flex-col" variants={textVariants}>
       <div className={`text-4xl mb-4 ${isActive ? "text-white" : "text-[#b89547]"}`}>{icon}</div>
-      <h3 className={`text-2xl lg:text-3xl ${isActive ? "text-white" : "text-gray-800"}`}>{title}</h3>
+      <h3 className={`text-2xl xl:text-3xl ${isActive ? "text-white" : "text-gray-800"}`}>{title}</h3>
     </motion.div>
 
     <motion.p className={`mb-8 text-sm leading-relaxed ${isActive ? "font-light text-white" : "text-gray-600"}`} variants={textVariants}>
@@ -68,28 +68,28 @@ const WhyUs: React.FC = () => {
       title: "Legacy of Trust",
       description:
         "With years of proven excellence, Alchemy Landbase has earned a reputation for integrity, reliability, and unmatched quality. Our track record speaks for itself, making us a trusted choice for families who want more than just land—they want lasting assurance.",
-      link: "#",
+      link: "/about#our-principles",
     },
     {
       icon: <FaUsers />,
       title: "Gated Communities",
       description:
         "Safety and exclusivity define our communities. From 24/7 security to controlled access, we create environments where your family can live without worry, enjoy complete privacy, and experience the prestige of belonging to a select community.",
-      link: "#",
+      link: "/projects",
     },
     {
       icon: <FaMapMarkerAlt />,
       title: "Prime Locations",
       description:
         "Every project is handpicked with precision, ensuring proximity to urban convenience while being surrounded by the calm of nature. Our farmhouses are located where peace meets potential, promising both lifestyle serenity and strong future appreciation.",
-      link: "#",
+      link: "#our-projects",
     },
     {
       icon: <FaChartLine />,
       title: "Long-Term Value",
       description:
         "A farmhouse with Alchemy Landbase isn't just a purchase—it's a generational investment. Beyond offering you a lifestyle upgrade today, it grows into a legacy asset that your family will cherish for decades to come.",
-      link: "#",
+      link: "/about#our-principles",
     },
   ];
 
@@ -100,7 +100,7 @@ const WhyUs: React.FC = () => {
   };
 
   return (
-    <motion.section id="Why-Us" className="container_section" initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.2 }} variants={headerVariants}>
+    <motion.section id="Why-Us" className="container_section scroll-mt-20" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }} variants={headerVariants}>
       <div className="container_content">
         <div className="px-4">
           {/* Header */}
@@ -118,16 +118,16 @@ const WhyUs: React.FC = () => {
                 timeless living, we bring together luxury, security, and nature
                 in every project.
               </p>
-              <div className="flex space-x-4">
+              <div className="flex flex-wrap gap-4">
                 <Link href={"#our-vision"} >
-                <motion.button className="button_black_bg" whileHover={{ scale: 1.05 }}>
+                <motion.span className="button_black_bg inline-block max-sm:!px-5" whileHover={{ scale: 1.05 }}>
                   Know More
-                </motion.button>
+                </motion.span>
                 </Link>
                 <Link href={"/projects"} >
-                <motion.button className="button_white_bg" whileHover={{ scale: 1.05 }}>
+                <motion.span className="button_white_bg inline-block max-sm:!px-5" whileHover={{ scale: 1.05 }}>
                   Our Projects
-                </motion.button>
+                </motion.span>
                 </Link>
               </div>
             </motion.div>

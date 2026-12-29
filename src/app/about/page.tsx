@@ -5,7 +5,7 @@ import CircularTextDesc from "@/components/common/CircularTextDesc";
 import Contact from "@/components/common/Contact";
 
 export const metadata = {
-  title: "About Us – Alchemy Landbase",
+  title: "About Us",
   description:
     "Learn about Alchemy Landbase, our mission, and 10+ years of trusted real estate service.",
   openGraph: {

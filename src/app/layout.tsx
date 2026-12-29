@@ -5,6 +5,7 @@ import Footer from "@/components/common/Footer";
 import Script from "next/script";
 import { Suspense } from "react";
 import GoogleAnalytics from "./providers";
+import { FaWhatsapp } from "react-icons/fa";
 import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
@@ -37,7 +38,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@dreamhomes",
   },
 };
 
@@ -49,21 +49,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "url": "https://alchemylandbase.com",
     "logo": "https://alchemylandbase.com/Alchemy_logo.png",
     "sameAs": [
-      "https://facebook.com/dreamhomes",
-      "https://instagram.com/dreamhomes",
       "https://www.linkedin.com/company/alchemy-landbase/"
     ],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "123 MG Road",
-      "addressLocality": "Mumbai",
-      "addressRegion": "MH",
-      "postalCode": "400001",
+      "streetAddress": "403, Baani Address One, Sector 56, Golf Course Road",
+      "addressLocality": "Gurugram",
+      "addressRegion": "Haryana",
+      "postalCode": "122011",
       "addressCountry": "IN"
     },
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+91-9876543210",
+      "telephone": "+91-7030062277",
       "contactType": "Customer Service",
       "areaServed": "IN"
     }
@@ -73,31 +71,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <head>
         <meta name="apple-mobile-web-app-title" content="Alchemy Landbase" />
-              <head>
-                <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', {
-              page_path: window.location.pathname,
-            });
-          `}
-        </Script>
-      </head>
       </head>
       <body>
-        <Suspense fallback={null}>
-          <GoogleAnalytics />
-        </Suspense>
-        <Navbar/>
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Suspense fallback={null}>
+              <GoogleAnalytics />
+            </Suspense>
+          </>
+        )}
+        <Navbar />
         <main>{children}</main>
-      <Footer/>
-      <Toaster
+        <Footer />
+        <a
+          href="https://wa.me/919193306155"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Contact Alchemy Landbase on WhatsApp (opens in a new tab)"
+          title="Chat on WhatsApp"
+          className="whatsapp-contact fixed z-[18] flex size-12 items-center justify-center rounded-full bg-[#128C4B] text-white shadow-lg ring-2 ring-white transition-colors hover:bg-[#075E54] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark sm:size-14"
+        >
+          <FaWhatsapp aria-hidden="true" className="size-7 sm:size-8" />
+        </a>
+        <Toaster
           position="top-right"
           toastOptions={{
             success: {

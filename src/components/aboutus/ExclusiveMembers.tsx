@@ -69,6 +69,7 @@ const members: MemberCardProps[] = [
     imageSrc: "/Sagar Sharma.jpeg",
     imageAlt: "Sagar Sharma",
     initials: "SS",
+    name: "Sagar Sharma",
     title: "Director, Corporate Governance & Purchase",
     description:
       "Sagar Sharma oversees land acquisition, procurement and regulatory compliance at Alchemy Landbase. He works with government bodies, vendors and corporate partners on residential, commercial and golf estate developments, with a focus on site selection, contract negotiations and responsible land use.",

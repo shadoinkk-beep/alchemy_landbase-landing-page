@@ -1,6 +1,7 @@
 "use client"
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 
 type Project = {
@@ -9,7 +10,7 @@ type Project = {
   subtitle: string;
   description: string;
   images: string[];
-  url:string,
+  url: string;
 };
 
 const projects: Project[] = [
@@ -24,7 +25,7 @@ const projects: Project[] = [
       "/WhisperingWoods/2.webp",
       "/WhisperingWoods/3.png",
     ],
-    url:"https://www.tribegroup.in/projects/whisperingwoods",
+    url: "/projects/whisperingwoods",
   },
   {
     id: 2,
@@ -37,7 +38,7 @@ const projects: Project[] = [
       "/Ananta/2.webp",
       "/Ananta/3.webp",
     ],
-    url:"https://www.tribegroup.in/projects/ananta"
+    url: "/projects/ananta",
   },
 ];
 
@@ -74,25 +75,31 @@ const FarmhouseProjects: React.FC = () => {
 
         {/* Main Layout */}
         <motion.div
-          className="grid md:grid-cols-5 gap-2 w-full justify-between"
+          className="grid grid-cols-1 md:grid-cols-5 gap-2 w-full justify-between"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: false }}
         >
           {/* LEFT SIDE: Main image + thumbnails */}
-          <div className="col-span-3 sm:col-span-2 relative w-full sm:max-w-[450px]">
+          <div className="md:col-span-2 relative w-full md:max-w-[450px] aspect-video md:aspect-auto">
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={project.id + "-" + imageIndex}
-                src={project.images[imageIndex]}
-                alt={project.name}
-                className="rounded-2xl shadow-lg w-full h-full object-cover"
+                className="absolute inset-0 rounded-2xl shadow-lg overflow-hidden"
                 initial={{ opacity: 0, x: -40 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 40 }}
                 transition={{ duration: 0.4 }}
-              />
+              >
+                <Image
+                  src={project.images[imageIndex]}
+                  alt={project.name}
+                  fill
+                  sizes="(min-width: 1152px) 450px, (min-width: 768px) 40vw, 100vw"
+                  className="object-cover"
+                />
+              </motion.div>
             </AnimatePresence>
 
             {/* Thumbnails */}
@@ -100,20 +107,22 @@ const FarmhouseProjects: React.FC = () => {
               {project.images.map((img, i) => (
                 <button
                   key={i}
+                  aria-label={`Show ${project.name} photo ${i + 1}`}
+                  aria-pressed={i === imageIndex}
                   onClick={() => setImageIndex(i)}
                   className={`w-10 h-10 rounded-full overflow-hidden border-2 ${
                     i === imageIndex ? "border-black" : "border-transparent"
                   }`}
                 >
-                  <img src={img} alt={`thumb-${i}`} className="w-full h-full object-cover" />
+                  <Image src={img} alt="" width={40} height={40} className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
           </div>
 
           {/* RIGHT SIDE: Cards + bottom row */}
-          <div className="col-span-3 flex flex-col justify-between h-full">
-            <div className="grid  sm:flex gap-6 mb-6">
+          <div className="md:col-span-3 min-w-0 flex flex-col justify-between h-full">
+            <div className="grid grid-cols-1 sm:flex gap-6 mb-6">
               {/* First Card */}
               <motion.div
                 key={project.id + "-middle"}
@@ -128,7 +137,7 @@ const FarmhouseProjects: React.FC = () => {
                     Big dreams deserve bigger landscapes.
                   </h3>
                   <p>
-                    With Alchemy Lanbase, your farmhouse isn’t just space—it’s freedom,
+                    With Alchemy Landbase, your farmhouse isn’t just space—it’s freedom,
                     serenity, and legacy combined.
                   </p>
                 </div>
@@ -147,16 +156,18 @@ const FarmhouseProjects: React.FC = () => {
                 viewport={{ once: false }}
               >
                 <div className="p-4">
-                  <img
+                  <Image
                     src={project.images[1]}
                     alt={project.name}
+                    width={400}
+                    height={140}
                     className="w-full h-[140px] object-cover rounded-xl"
                   />
                 </div>
                 <div className="px-6 pb-6">
                   <h4 className="text-2xl font-semibold">{project.name}</h4>
                   <p className="text-gray-500 mb-4">{project.subtitle}</p>
-                  <Link target="_blank" href={project.url} className="px-6 py-2 cursor-pointer rounded-full border border-black hover:bg-black hover:text-white transition">
+                  <Link href={project.url} className="inline-block px-4 lg:px-6 py-2 cursor-pointer rounded-full border border-black hover:bg-black hover:text-white transition">
                     Explore Project →
                   </Link >
                 </div>
@@ -165,15 +176,16 @@ const FarmhouseProjects: React.FC = () => {
 
             {/* Bottom Row */}
             <motion.div
-              className="flex items-center justify-between"
+              className="flex flex-col sm:flex-row gap-3 items-center justify-between"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               viewport={{ once: false }}
             >
               <p className="text-gray-700 max-w-md">{project.description}</p>
-              <div className="flex gap-4">
+              <div className="flex shrink-0 gap-4">
                 <motion.button
+                  aria-label="Previous project"
                   whileHover={{ scale: 1.1 }}
                   onClick={prevProject}
                   className="cursor-pointer w-10 h-10 flex items-center justify-center rounded-full border border-black hover:bg-black hover:text-white transition"
@@ -181,6 +193,7 @@ const FarmhouseProjects: React.FC = () => {
                   ←
                 </motion.button>
                 <motion.button
+                  aria-label="Next project"
                   whileHover={{ scale: 1.1 }}
                   onClick={nextProject}
                   className="cursor-pointer w-10 h-10 flex items-center justify-center rounded-full border border-black hover:bg-black hover:text-white transition"

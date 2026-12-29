@@ -71,9 +71,9 @@ const LandbaseIntro: React.FC = () => {
         </motion.p>
 
         {/* Buttons */}
-        <motion.div variants={fadeUp} className="flex justify-between items-center mt-10">
+        <motion.div variants={fadeUp} className="flex flex-wrap gap-3 justify-between items-center mt-10">
           <Link href={"#contact"} className="button-grn">Contact Us</Link>
-          <Link href={"./#Why-Us"}className="button-grn">Why Alchemy Landbase</Link>
+          <Link href="/#Why-Us" className="button-grn">Why Alchemy Landbase</Link>
         </motion.div>
 
         {/* Divider */}
@@ -90,7 +90,7 @@ const LandbaseIntro: React.FC = () => {
         variants={container}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: false, amount: 0.3 }}
+        viewport={{ once: true, amount: 0.1 }}
         className="container_content -mt-6 !pt-0 grid grid-cols-1 md:grid-cols-2 gap-6 text-black"
       >
         {/* Project Card 1 */}
@@ -108,8 +108,8 @@ const LandbaseIntro: React.FC = () => {
           />
           <div className="flex justify-between items-center">
             <span>Ananta Farms</span>
-            <Link href="https://www.tribegroup.in/projects/ananta">
-              <button className="button_explore !rounded-none">Explore</button>
+            <Link href="/projects/ananta" aria-label="Explore Ananta Farms" className="button_explore !rounded-none">
+              Explore
             </Link>
           </div>
         </motion.div>
@@ -129,8 +129,8 @@ const LandbaseIntro: React.FC = () => {
           />
           <div className="flex justify-between items-center">
             <span>Whispering Woods</span>
-            <Link href="https://www.tribegroup.in/projects/whisperingwoods">
-              <button className="button_explore !rounded-none">Explore</button>
+            <Link href="/projects/whisperingwoods" aria-label="Explore Whispering Woods" className="button_explore !rounded-none">
+              Explore
             </Link>
           </div>
         </motion.div>

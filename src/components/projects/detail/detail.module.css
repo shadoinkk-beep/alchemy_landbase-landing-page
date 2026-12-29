@@ -1,0 +1,125 @@
+.content {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 3rem 1rem;
+  overflow: hidden;
+}
+
+.heading {
+  font-size: clamp(2.25rem, 5vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.02;
+}
+
+.eyebrow {
+  font-size: .875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: var(--color-dark);
+  margin-bottom: .5rem;
+}
+
+.line {
+  position: relative;
+}
+
+.line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 25%;
+  height: 2px;
+  background-color: var(--color-brown-soft);
+  margin-left: 8px;
+}
+
+@media (max-width: 27rem) {
+  .line::after { width: 12%; }
+}
+
+.action {
+  display: inline-block;
+  cursor: pointer;
+  width: fit-content;
+  background: var(--color-dark);
+  color: var(--color-light);
+  padding: .5rem 1rem;
+  border: 1px solid var(--color-dark);
+  transition: color .2s, background-color .2s;
+}
+
+.action:hover {
+  background: transparent;
+  color: var(--color-dark);
+}
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.track {
+  display: flex;
+  flex-shrink: 0;
+  animation: slideLeft 20s linear infinite;
+}
+
+.marquee:hover .track,
+.marquee:focus .track {
+  animation-play-state: paused;
+}
+
+@keyframes slideLeft {
+  to { transform: translateX(-100%); }
+}
+
+@keyframes slideUp {
+  to { transform: translateY(-100%); }
+}
+
+@media (min-width: 40rem) {
+  .content { padding-inline: 1.5rem; }
+  .marquee {
+    flex-direction: column;
+    height: clamp(22.25rem, calc(100svh - 9rem), 34.75rem);
+    mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
+  }
+  .track {
+    flex-direction: column;
+    animation-name: slideUp;
+  }
+}
+
+@media (min-width: 48rem) {
+  .content { padding-block: 4.5rem; }
+}
+
+@media (min-width: 64rem) {
+  .content { padding-inline: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow: auto; mask-image: none; }
+  .track { animation: none; }
+  .track[aria-hidden="true"] { display: none; }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translate(var(--start-x, 0), var(--start-y, 0)); }
+  to { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fromLeft { --start-x: -5rem; }
+    .fromRight { --start-x: 5rem; }
+    .fromBelow { --start-y: 3rem; }
+    .fromLeft, .fromRight, .fromBelow {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}

@@ -1,6 +1,5 @@
 "use client";
 import React from "react";
-import { FaCircle } from "react-icons/fa";
 import { motion } from "framer-motion";
 import CircularText from "../CircularText";
 import { Variants } from "framer-motion";

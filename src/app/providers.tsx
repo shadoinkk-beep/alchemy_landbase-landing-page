@@ -10,7 +10,8 @@ export default function GoogleAnalytics() {
 
   useEffect(() => {
     if (!pathname) return;
-    const url = pathname + searchParams.toString();
+    const query = searchParams.toString();
+    const url = query ? `${pathname}?${query}` : pathname;
     gtag.pageview(url);
   }, [pathname, searchParams]);
 

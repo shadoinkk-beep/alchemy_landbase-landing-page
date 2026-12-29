@@ -1,109 +1,69 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Contact from "@/components/common/Contact";
+import ProjectDetails from "@/components/projects/detail/ProjectDetails";
+import { projects } from "@/components/projects/detail/projects";
 
-interface Props {
-  params: { slug: string };
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(projects).map((slug) => ({ slug }));
 }
 
-const projectDetails: Record<
-  string,
-  { title: string; desc: string; price: string }
-> = {
-  "project-a": {
-    title: "Project A – Luxury Villas in Goa",
-    desc: "World-class living with luxury villas offering comfort, elegance, and modern design.",
-    price: "7500000",
-  },
-  "project-b": {
-    title: "Project B – Premium Apartments in Mumbai",
-    desc: "Premium apartments with modern amenities located in the heart of Mumbai.",
-    price: "9500000",
-  },
-};
+function getProject(slug: string) {
+  if (!Object.hasOwn(projects, slug)) notFound();
+  return projects[slug as keyof typeof projects];
+}
+
+const origin = "https://www.alchemylandbase.com";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const project = projectDetails[params.slug];
+  const { slug } = await params;
+  const project = getProject(slug);
+  const url = `${origin}/projects/${slug}`;
   return {
-    title: project?.title ?? "Real Estate Project",
-    description: project?.desc ?? "Explore our premium real estate projects.",
+    title: project.fullName,
+    description: project.description,
+    alternates: { canonical: url },
     openGraph: {
-      title: project?.title ?? "DreamHomes Project",
-      description: project?.desc ?? "Premium real estate listing.",
-      url: `https://alchemylandbase.com/projects/${params.slug}`,
-      images: [
-        {
-          url: `https://alchemylandbase.com/og/${params.slug}.jpg`,
-          width: 1200,
-          height: 630,
-          alt: project?.title,
-        },
-      ],
-      type: "product",
+      title: project.fullName,
+      description: project.description,
+      siteName: "Alchemy Landbase",
+      type: "website",
+      url,
+      images: [{ url: origin + project.image, alt: project.fullName }],
     },
   };
 }
 
-export default function ProjectPage({ params }: Props) {
-  const project = projectDetails[params.slug];
-  if (!project) return <h1>Project not found</h1>;
-
-  const projectSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": project.title,
-    "description": project.desc,
-    "brand": {
-      "@type": "RealEstateAgent",
-      "name": "Alchemy Landbase",
-    },
-    "offers": {
-      "@type": "Offer",
-      "url": `https://alchemylandbase.com/projects/${params.slug}`,
-      "priceCurrency": "INR",
-      "price": project.price,
-      "availability": "https://schema.org/InStock",
-    },
-    "image": [`https://alchemylandbase.com/images/${params.slug}.jpg`],
-  };
-
-  const breadcrumbSchema = {
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const project = getProject(slug);
+  const breadcrumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://alchemylandbase.com/",
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Projects",
-        "item": "https://alchemylandbase.com/projects",
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": project.title,
-        "item": `https://alchemylandbase.com/projects/${params.slug}`,
-      },
-    ],
+    itemListElement: [
+      ["Home", "/"],
+      ["Projects", "/projects"],
+      [project.fullName, `/projects/${slug}`],
+    ].map(([name, path], index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: origin + path,
+    })),
   };
 
   return (
-    <section className="p-10">
-      <h1 className="text-3xl font-bold">{project.title}</h1>
-      <p className="mt-4">{project.desc}</p>
-
-      {/* JSON-LD for Project + Breadcrumbs */}
+    <>
+      <ProjectDetails key={slug} project={project} />
+      <Contact key={`contact-${slug}`} project={project.fullName} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-    </section>
+    </>
   );
 }

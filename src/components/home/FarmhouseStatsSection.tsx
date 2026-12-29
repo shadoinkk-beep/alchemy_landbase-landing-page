@@ -2,7 +2,7 @@
 import React from "react";
 import { FaCircle } from "react-icons/fa";
 import { motion } from "framer-motion";
-import CircularText from "../CircularText";
+import Image from "next/image";
 import { Variants } from "framer-motion";
 
 interface StatCardProps {
@@ -12,16 +12,6 @@ interface StatCardProps {
   imageAlt: string;
   heightClass: string;
 }
-
-// Fade-up variant for header
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { duration: 0.7, ease: "easeOut" } 
-  },
-};
 
 // Card container variants
 const cardVariants: Variants = {
@@ -75,10 +65,12 @@ const StatCard: React.FC<StatCardProps> = ({
       viewport={{ once: false, amount: 0.3 }}
       whileHover={{ scale: 1.05 }}
     >
-      <img
+      <Image
         src={imageSrc}
         alt={imageAlt}
-        className="absolute inset-0 w-full h-full object-cover transition duration-300 group-hover:scale-110"
+        fill
+        sizes="(min-width: 1280px) 286px, (min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+        className="object-cover transition duration-300 group-hover:scale-110"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
 
