@@ -48,7 +48,7 @@ export const projects = {
 export type Project = (typeof projects)[keyof typeof projects];
 
 export const configurations = [
-  { size: "2.5 BHK", area: "1,500", price: "₹ 2.35 Cr*" },
+  { size: "2.5 BHK", area: "1,500", price: "₹ 2.5 Cr*" },
   { size: "3.5 BHK", area: "3,000", price: "₹ 3.55 Cr*" },
 ];
 
