@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
+import { socialLinks } from "@/lib/socials";
 import Script from "next/script";
 import { Suspense } from "react";
 import GoogleAnalytics from "./providers";
@@ -48,9 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "name": "Alchemy Landbase",
     "url": "https://alchemylandbase.com",
     "logo": "https://alchemylandbase.com/Alchemy_logo.png",
-    "sameAs": [
-      "https://www.linkedin.com/company/alchemy-landbase/"
-    ],
+    "sameAs": socialLinks.map(({ href }) => href),
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "403, Baani Address One, Sector 56, Golf Course Road",

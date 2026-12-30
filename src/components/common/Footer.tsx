@@ -1,7 +1,8 @@
 // Footer.tsx
 import React from 'react';
 import Image from 'next/image';
-import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi'; 
+import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
+import { socialLinks } from '@/lib/socials';
 
 // --- Placeholder/Mock Logo Component ---
 /*
@@ -25,7 +26,7 @@ interface LinkGroup {
 const companyLinks: LinkGroup = {
   title: 'Company',
   links: [
-    { label: 'Our LinkedIn', href: 'https://www.linkedin.com/company/alchemy-landbase/' },
+    ...socialLinks,
     { label: 'Our Projects', href: '/projects' },
     { label: 'About Us', href: '/about' },
   ],
@@ -50,6 +51,8 @@ const FooterLinkColumn: React.FC<{ group: LinkGroup }> = ({ group }) => (
         <a
           key={link.label}
           href={link.href}
+          target={link.href.startsWith('https://') ? '_blank' : undefined}
+          rel={link.href.startsWith('https://') ? 'noopener noreferrer' : undefined}
           className="block text-gray-600 hover:text-[#b89547] transition duration-150 text-sm"
         >
           {link.label}
