@@ -40,10 +40,11 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 320, 384, 480],
   },
   async rewrites() {
-    return Object.entries(previousImages).map(([from, to]) => ({
-      source: "/" + encodeURI(from),
-      destination: "/" + to,
-    }));
+    return Object.entries(previousImages).flatMap(([from, to]) => {
+      // Vercel's image optimizer decodes spaces before matching its internal request.
+      const paths = from.includes(" ") ? [encodeURI(from), from] : [from];
+      return paths.map((path) => ({ source: "/" + path, destination: "/" + to }));
+    });
   },
 };
 
