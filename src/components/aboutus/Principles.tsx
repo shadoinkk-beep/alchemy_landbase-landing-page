@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 type Principle = {
@@ -15,21 +16,21 @@ const principles: Principle[] = [
     title: "Commitment to Transparency",
     description:
       "We believe trust begins with clarity. That’s why every document, title, and approval is shared upfront with our investors. No hidden clauses, no vague promises—only full disclosure at every step.",
-    image: "/principles/long_lasting.jpg",
+    image: "/principles/long_lasting.webp",
   },
   {
     id: 2,
     title: "Sustainable Development",
     description:
       "Every farmhouse is built with sustainability in mind—from eco-friendly materials to energy-efficient design. We believe in leaving behind not just homes, but a healthier planet.",
-    image: "/principles/transparency.jpg",
+    image: "/principles/transparency.webp",
   },
   {
     id: 3,
     title: "Lasting Value",
     description:
       "A farmhouse is not just a property, it’s a legacy. Our developments are designed to appreciate in value, giving families both emotional and financial returns.",
-    image: "/principles/commitment.png",
+    image: "/principles/commitment.webp",
   },
 ];
 
@@ -128,16 +129,22 @@ const PrinciplesSection: React.FC = () => {
           {/* RIGHT IMAGE */}
           <div className="flex justify-center">
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={current.id}
-                src={current.image}
-                alt={current.title}
-                className="rounded-2xl shadow-lg w-full max-w-[500px] h-[460px] object-cover"
+                className="relative h-[460px] w-full max-w-[500px] overflow-hidden rounded-2xl shadow-lg"
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
                 transition={{ duration: 0.5 }}
-              />
+              >
+                <Image
+                  src={current.image}
+                  alt={current.title}
+                  fill
+                  sizes="(min-width: 1104px) 500px, (min-width: 768px) calc(50vw - 44px), (min-width: 532px) 500px, calc(100vw - 32px)"
+                  className="object-cover"
+                />
+              </motion.div>
             </AnimatePresence>
           </div>
         </div>

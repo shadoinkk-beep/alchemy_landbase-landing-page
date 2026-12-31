@@ -151,19 +151,19 @@ const FarmhouseDevelopmentSection: React.FC = () => {
               <StatCard
                 number="500+"
                 description="Acres Developed"
-                imageSrc="/stats/1.jpg"
+                imageSrc="/stats/1.webp"
                 imageAlt="Green field"
               />
               <StatCard
                 number="60%"
                 description="Nature Preservation"
-                imageSrc="/stats/2.jpg"
+                imageSrc="/stats/2.webp"
                 imageAlt="Waterfall"
               />
               <StatCard
                 number="20+"
                 description="Years of Legacy"
-                imageSrc="/stats/3.jpg"
+                imageSrc="/stats/3.webp"
                 imageAlt="Sunset over land"
               />
             </motion.div>
@@ -178,10 +178,10 @@ const FarmhouseDevelopmentSection: React.FC = () => {
             viewport={{ once: false, amount: 0.3 }}
           >
             <Image
-              src="/AboutPage_Hero.png"
+              src="/about-hero.webp"
               alt="Beautiful farmhouse in a serene landscape"
               fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1280px) 576px, (min-width: 1024px) calc(50vw - 64px), calc(100vw - 32px)"
               className="absolute inset-0 w-full h-full object-cover rounded-lg shadow-lg"
             />
           </motion.div>

@@ -99,10 +99,11 @@ const LandbaseIntro: React.FC = () => {
           className="group overflow-hidden text-black grid gap-4"
         >
           <Image
-            src="/Ananta-farms.png"
+            src="/projects/ananta/main.webp"
             alt="Ananta Farms"
-            width={800}
-            height={500}
+            width={2400}
+            height={1350}
+            sizes="(min-width: 1280px) 596px, (min-width: 768px) calc(50vw - 36px), calc(100vw - 32px)"
             className="object-cover w-full h-72 rounded-lg transition-transform motion-safe:group-hover:scale-[1.03]"
           />
           <div className="chat-clearance md:mr-0! flex justify-between gap-2 items-center">
@@ -119,10 +120,11 @@ const LandbaseIntro: React.FC = () => {
           className="group overflow-hidden text-black grid gap-4"
         >
           <Image
-            src="/WhisperingWoods.png"
+            src="/whispering-woods.webp"
             alt="Whispering Woods"
-            width={800}
-            height={500}
+            width={1600}
+            height={900}
+            sizes="(min-width: 1280px) 596px, (min-width: 768px) calc(50vw - 36px), calc(100vw - 32px)"
             className="object-cover w-full h-72 rounded-lg transition-transform motion-safe:group-hover:scale-[1.03]"
           />
           <div className="chat-clearance flex justify-between gap-2 items-center">

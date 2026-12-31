@@ -99,11 +99,15 @@ export default function Contact({ project }: { project?: string }) {
       <div className="container_content">
         <div className="grid grid-cols-1 md:grid-cols-2 w-full justify-center rounded-2xl overflow-hidden">
           {/* Left Section */}
-          <div
-            style={{ background: `url("/contact_bg.jpg")`, backgroundSize: "cover" }}
-            className="flex items-start justify-start bg-black text-white p-6 sm:p-10"
-          >
-            <h2 className="text-3xl font-semibold leading-snug max-w-xs">
+          <div className="relative flex items-start justify-start bg-black text-white p-6 sm:p-10">
+            <Image
+              src="/contact.webp"
+              alt=""
+              fill
+              sizes="(min-width: 1280px) 608px, (min-width: 768px) 50vw, calc(100vw - 32px)"
+              className="object-cover object-top-left"
+            />
+            <h2 className="relative text-3xl font-semibold leading-snug max-w-xs">
               Turn open land into a timeless retreat for your family.
             </h2>
           </div>

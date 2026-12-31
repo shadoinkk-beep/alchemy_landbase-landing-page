@@ -21,9 +21,9 @@ const projects: Project[] = [
     description:
       "Experience the pinnacle of luxury living at Whispering Woods Luxury Micro Farmhouses",
     images: [
-      "/WhisperingWoods/1.jpg",
-      "/WhisperingWoods/2.webp",
-      "/WhisperingWoods/3.png",
+      "/whispering-woods.webp",
+      "/images/overview.webp",
+      "/gallery/Scene2.webp",
     ],
     url: "/projects/whisperingwoods",
   },
@@ -34,9 +34,9 @@ const projects: Project[] = [
     description:
       "The rustic blue beautifully contrasting with porcelain white overlooking a vista of greens and a cool blue pool, the farmhouse design is inspired by the Greek island houses in Santorini.",
     images: [
-      "/Ananta/1.webp",
-      "/Ananta/2.webp",
-      "/Ananta/3.webp",
+      "/projects/ananta/main.webp",
+      "/images/ananta-farms.webp",
+      "/projects/ananta/gallery/1.webp",
     ],
     url: "/projects/ananta",
   },
@@ -96,7 +96,7 @@ const FarmhouseProjects: React.FC = () => {
                   src={project.images[imageIndex]}
                   alt={project.name}
                   fill
-                  sizes="(min-width: 1152px) 450px, (min-width: 768px) 40vw, 100vw"
+                  sizes="(min-width: 1192px) 450px, (min-width: 768px) 40vw, calc(100vw - 32px)"
                   className="object-cover"
                 />
               </motion.div>
@@ -161,6 +161,7 @@ const FarmhouseProjects: React.FC = () => {
                     alt={project.name}
                     width={400}
                     height={140}
+                    sizes="(min-width: 1280px) 370px, (min-width: 768px) 32vw, (min-width: 640px) 50vw, calc(100vw - 64px)"
                     className="w-full h-[140px] object-cover rounded-xl"
                   />
                 </div>

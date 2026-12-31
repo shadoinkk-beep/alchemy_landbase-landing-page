@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { motion, Variants } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { Textfit } from "@outofaxis/react-textfit";
 
@@ -70,14 +71,22 @@ const Hero: React.FC = () => {
         </div>
 
         {/* Hero Image */}
-        <motion.img
-          src="/hero_BG_IMG_Large.png"
-          alt="Hero background"
+        <motion.div
           className="mt-8 w-full"
           variants={imageVariants}
           initial="hidden"
-          animate="visible" // 👈 ensures immediate animation too
-        />
+          animate="visible"
+        >
+          <Image
+            src="/hero.webp"
+            alt="Modern farmhouse with a timber roof and glass façade"
+            width={1813}
+            height={1346}
+            sizes="(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+            className="h-auto w-full"
+            priority
+          />
+        </motion.div>
       </div>
     </section>
   );

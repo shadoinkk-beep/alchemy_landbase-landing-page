@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: "Alchemy Landbase",
     images: [
       {
-        url: "https://alchemylandbase.com/hero_BG_IMG_Large.png",
+        url: "https://www.alchemylandbase.com/social-preview.jpg",
         width: 1200,
         height: 630,
         alt: "Alchemy Landbase",

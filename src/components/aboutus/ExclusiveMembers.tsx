@@ -29,7 +29,7 @@ const fadeUp: Variants = {
 
 const members: MemberCardProps[] = [
   {
-    imageSrc: "/Ishmeet Singh Rana.jpg",
+    imageSrc: "/team/ishmeet-singh-rana.webp",
     imageAlt: "Ishmeet Singh Raina",
     initials: "IR",
     name: "Ishmeet Singh Raina",
@@ -39,7 +39,7 @@ const members: MemberCardProps[] = [
     featured: true,
   },
   {
-    imageSrc: "/Prateek Joshi.png",
+    imageSrc: "/team/prateek-joshi.webp",
     imageAlt: "Prateek Joshi",
     initials: "PJ",
     name: "Prateek Joshi",
@@ -48,7 +48,7 @@ const members: MemberCardProps[] = [
       "As Senior Director, Prateek Joshi supports Alchemy Landbase's strategic growth and the execution of transparent, future-ready land communities.",
   },
   {
-    imageSrc: "/Harshit Bharadwaj.png",
+    imageSrc: "/team/harshit-bharadwaj.webp",
     imageAlt: "Harshit Bharadwaj",
     initials: "HB",
     name: "Harshit Bharadwaj",
@@ -57,7 +57,7 @@ const members: MemberCardProps[] = [
       "As Senior Manager - Sales, Harshit Bhardwaj helps clients understand each opportunity clearly and guides them through a transparent, considered buying journey.",
   },
   {
-    imageSrc: "/Akshay Choudhary.jpeg",
+    imageSrc: "/team/akshay-choudhary.webp",
     imageAlt: "Akshay Choudhary",
     initials: "AC",
     name: "Akshay Choudhary",
@@ -66,7 +66,7 @@ const members: MemberCardProps[] = [
       "Akshay Choudhary brings experience in sales, business development and marketing from Havells, Guesthouser, Accenture and WPP. He has built a network of 300+ property owners and managed advertising campaigns for brands including Uniqlo, Apollo Tyres and Campus Shoes.",
   },
   {
-    imageSrc: "/Sagar Sharma.jpeg",
+    imageSrc: "/team/sagar-sharma.webp",
     imageAlt: "Sagar Sharma",
     initials: "SS",
     name: "Sagar Sharma",
@@ -111,8 +111,8 @@ function MemberCard({
               fill
               sizes={
                 featured
-                  ? "(min-width: 1024px) 38vw, (min-width: 640px) 45vw, 100vw"
-                  : "(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw"
+                  ? "(min-width: 1280px) 352px, (min-width: 1024px) 32vw, (min-width: 640px) 43vw, calc(100vw - 32px)"
+                  : "(min-width: 1280px) 254px, (min-width: 640px) 43vw, calc(100vw - 32px)"
               }
               className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
             />

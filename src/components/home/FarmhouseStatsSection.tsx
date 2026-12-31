@@ -69,7 +69,7 @@ const StatCard: React.FC<StatCardProps> = ({
         src={imageSrc}
         alt={imageAlt}
         fill
-        sizes="(min-width: 1280px) 286px, (min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+        sizes="(min-width: 1280px) 286px, (min-width: 1024px) calc(25vw - 34px), (min-width: 768px) calc(50vw - 36px), calc(100vw - 32px)"
         className="object-cover transition duration-300 group-hover:scale-110"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
@@ -99,28 +99,28 @@ const FarmhouseStatsSection: React.FC = () => {
     {
       number: "500+",
       description: "Acres Developed",
-      imageSrc: "/stats/1.jpg",
+      imageSrc: "/stats/1.webp",
       imageAlt: "Lush green hillside under a cloudy sky",
       heightClass: "h-[450px]",
     },
     {
       number: "60%",
       description: "Nature Preservation",
-      imageSrc: "/stats/2.jpg",
+      imageSrc: "/stats/2.webp",
       imageAlt: "Tropical waterfall cascading into a pool",
       heightClass: "h-[350px]",
     },
     {
       number: "20+",
       description: "Years of Legacy",
-      imageSrc: "/stats/3.jpg",
+      imageSrc: "/stats/3.webp",
       imageAlt: "Sunset over a distant horizon",
       heightClass: "h-[480px]",
     },
     {
       number: "200+",
       description: "Families Living",
-      imageSrc: "/stats/4.jpg",
+      imageSrc: "/stats/4.webp",
       imageAlt: "Family enjoying time in an orchard",
       heightClass: "h-[380px]",
     },
